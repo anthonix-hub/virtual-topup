@@ -1,0 +1,1 @@
+from topup_proj.wsgi import application

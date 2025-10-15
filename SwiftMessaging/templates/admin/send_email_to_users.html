@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+    <form method="post" action="{% url 'admin:send_email_to_users' %}">
+        {% csrf_token %}
+        <input type="text" name="subject" placeholder="Subject" required><br>
+        {{ form.media }}
+        {{ form.message.label_tag }}
+        {{ form.message }}
+        <input type="submit" name="apply" value="{% trans 'Send email' %}">
+    </form>
+{% endblock %}
